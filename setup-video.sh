@@ -7,7 +7,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/lib/mediamtx.sh"
 UNIT=mediamtx
 CONF_DIR=/etc/mediamtx
-PORTS=(8554/tcp 8000:8001/udp)
+PORTS=(8554/tcp 8000:8001/udp 8189/udp 8189/tcp)
 
 need_root
 

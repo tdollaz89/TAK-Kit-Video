@@ -23,9 +23,9 @@ sudo ./setup-video.sh
 
 This installs MediaMTX as the `mediamtx` service, running as its own user, with the settings in
 [`mediamtx.yml`](mediamtx.yml). It also installs ffmpeg, which the Kit Console uses for thumbnails.
-If ufw is on, it opens 8554/tcp (RTSP) and 8000-8001/udp (RTP and RTCP).
+If ufw is on, it opens 8554/tcp (RTSP), 8000-8001/udp (RTP and RTCP) and 8189 UDP and TCP (WebRTC, for playing feeds in the console).
 
-- RTSP only. RTMP, HLS, WebRTC and SRT are off.
+- RTSP for cameras and TAK apps, plus WebRTC so the Kit Console can play feeds in the browser. WebRTC's web side only answers on the kit itself; the console passes each request on after checking the login. RTMP, HLS and SRT are off.
 - Access is open, with no passwords to publish or watch, so keep the kit's Wi-Fi password private.
 - The control API listens only on the kit itself, at 127.0.0.1:9997, for the Kit Console.
 - If a camera name is already live, a second camera using the same name is refused instead of taking the feed over.
@@ -64,7 +64,7 @@ Open `rtsp://<kit address>:8554/<name>`:
 - **ATAK and WinTAK:** in the video tool, add a new video (alias) with the RTSP address.
 - **VLC:** Media → Open Network Stream.
 
-The Kit Console's Video card lists every live feed with its address, ready to copy.
+The Kit Console's Video card lists every live feed with its address, ready to copy. Click a thumbnail to watch it live in the browser.
 
 ## Checking
 

@@ -28,16 +28,24 @@ authInternalUsers:
 api: true
 apiAddress: 127.0.0.1:9997
 
-# RTSP only. UDP is the low-delay default; players that can't use it fall back to TCP.
+# RTSP for cameras and TAK apps. UDP is the low-delay default; players that can't use it fall back to TCP.
 rtsp: true
 rtspTransports: [udp, tcp]
 rtspAddress: :8554
 rtpAddress: :8000
 rtcpAddress: :8001
 
+# WebRTC lets the Kit Console play a feed in the browser. Its web side only answers
+# on the kit itself; the console passes each request on after checking the login.
+# The video then goes straight to the browser on port 8189 (UDP, or TCP if UDP is blocked).
+webrtc: true
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: true
+
 rtmp: false
 hls: false
-webrtc: false
 srt: false
 moq: false
 playback: false
