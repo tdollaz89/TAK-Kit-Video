@@ -1,0 +1,53 @@
+# Kit video server (MediaMTX). setup-video.sh installs this as /etc/mediamtx/mediamtx.yml.
+#
+# Cameras push to   rtsp://<kit address>:8554/<name>
+# Anyone watches at rtsp://<kit address>:8554/<name>   (ATAK, WinTAK, VLC)
+#
+# Access is open: no passwords to publish or watch. Anyone who can reach the kit
+# on its networks can do both, so keep the Wi-Fi password private.
+# Settings that are not listed here keep MediaMTX's defaults.
+
+logLevel: info
+logDestinations: [stdout]
+
+# open access; the control API only answers on the kit itself (the Kit Console reads it)
+authMethod: internal
+authInternalUsers:
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+  - user: any
+    pass:
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+
+api: true
+apiAddress: 127.0.0.1:9997
+
+# RTSP only. UDP is the low-delay default; players that can't use it fall back to TCP.
+rtsp: true
+rtspTransports: [udp, tcp]
+rtspAddress: :8554
+rtpAddress: :8000
+rtcpAddress: :8001
+
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+playback: false
+metrics: false
+pprof: false
+
+pathDefaults:
+  # A second camera using a name that is already live is refused instead of
+  # taking the feed over, so two cameras with the same name don't fight.
+  overridePublisher: false
+
+paths:
+  all_others:
